@@ -1,0 +1,41 @@
+{
+  "name": "actual-budget-alerts",
+  "version": "1.0.0",
+  "description": "Category spending threshold alerts (SMS, ntfy, Pushover, Discord/Slack) and optional server/sync health monitoring for Actual Budget.",
+  "main": "src/index.js",
+  "bin": {
+    "actual-budget-alerts": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dry-run": "node src/index.js --dry-run",
+    "test-alert": "node src/index.js --test",
+    "seed": "node src/index.js --seed"
+  },
+  "keywords": [
+    "actual-budget",
+    "actualbudget",
+    "budget-alerts",
+    "sms",
+    "textbelt",
+    "ntfy",
+    "pushover",
+    "personal-finance"
+  ],
+  "author": "Mark Lee",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mark-k-lee/actual-budget-alerts.git"
+  },
+  "homepage": "https://github.com/mark-k-lee/actual-budget-alerts#readme",
+  "bugs": {
+    "url": "https://github.com/mark-k-lee/actual-budget-alerts/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@actual-app/api": "^26.10.0"
+  }
+}

@@ -1,0 +1,11 @@
+services:
+  actual-budget-alerts:
+    build: .
+    container_name: actual-budget-alerts
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./state.json:/app/state.json
+      - ./cache:/app/cache
+      - ./logs:/app/logs
+    network_mode: host
+    restart: "no"

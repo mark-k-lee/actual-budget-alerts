@@ -1,0 +1,71 @@
+{
+  "actual": {
+    "serverURL": "http://localhost:5006",
+    "password": "YOUR_ACTUAL_SERVER_PASSWORD",
+    "syncId": "00000000-0000-0000-0000-000000000000",
+    "e2ePassword": ""
+  },
+  "budgetAlerts": {
+    "enabled": true,
+    "categoryGroups": [
+      "Discretionary"
+    ],
+    "categories": [],
+    "excludeCategories": [],
+    "thresholds": [50, 75, 95, 100],
+    "currencySymbol": "$",
+    "decimals": 0,
+    "messageTemplate": "Actual Budget Alert: {category} {budgeted} : {spent} - {percent}%"
+  },
+  "balanceAlerts": {
+    "enabled": true,
+    "cooldownHours": 24,
+    "accounts": [
+      {
+        "name": "Business Checking",
+        "minBalance": 2000,
+        "channel": "service"
+      }
+    ]
+  },
+  "healthChecks": {
+    "enabled": true,
+    "cooldownHours": 24,
+    "messagePrefix": "Actual Budget Alert:",
+    "httpChecks": [
+      {
+        "name": "Actual Server",
+        "url": "http://localhost:5006",
+        "timeoutMs": 5000
+      }
+    ],
+    "windowsServices": [],
+    "logChecks": []
+  },
+  "notifiers": {
+    "service": [
+      {
+        "type": "ntfy",
+        "enabled": true,
+        "serverUrl": "https://ntfy.sh",
+        "topic": "my-actual-budget-health",
+        "priority": "high"
+      }
+    ],
+    "budget": [
+      {
+        "type": "textbelt",
+        "enabled": true,
+        "apiKey": "YOUR_TEXTBELT_API_KEY",
+        "phones": [
+          "5551234567",
+          "5559876543"
+        ]
+      }
+    ]
+  },
+  "lowQuotaWarningThreshold": 10,
+  "logFile": "logs/alerts.log",
+  "statePath": "state.json",
+  "cacheDir": "cache"
+}

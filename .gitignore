@@ -1,0 +1,10 @@
+node_modules/
+config.json
+state.json
+*.lock
+cache/
+logs/
+*.log
+.env
+.DS_Store
+Thumbs.db
